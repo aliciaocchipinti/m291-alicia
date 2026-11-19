@@ -90,7 +90,10 @@ body {
   padding-bottom: 90px;
 }
 
-
+#etat {
+  margin-bottom: var(--space-3);
+  color: var(--color-text-muted);
+}
 /* =========================
    HEADER
    ========================= */
