@@ -303,3 +303,37 @@ champRecherche.addEventListener(
   "input",
   appliquerFiltres
 );
+// =========================
+// S12 - BOUTONS DE STYLES
+// =========================
+
+const boutonsStyles = document.querySelectorAll(
+  ".style-bouton"
+);
+
+for (const bouton of boutonsStyles) {
+
+  bouton.addEventListener("click", function () {
+
+    styleActif = bouton.dataset.style;
+
+    for (const autreBouton of boutonsStyles) {
+
+      autreBouton.classList.remove("actif");
+
+      autreBouton.setAttribute(
+        "aria-pressed",
+        "false"
+      );
+
+    }
+
+    bouton.classList.add("actif");
+
+    bouton.setAttribute("aria-pressed", "true");
+
+    appliquerFiltres();
+
+  });
+
+}
