@@ -55,7 +55,7 @@ utilisables sans animation.
 | Recevabilité : HTML, CSS, JS seuls | Fait | — | — |
 | 1. Pages, data.json (30 fiches), fetch | Fait | — | — |
 | 2. Recherche ou filtre, formulaire #erreurs | Fait | — | — |
-| 3. 3 micro-interactions, responsive, SVG | À moitié | Ajouter les deux icônes SVG et vérifier le responsive | 14 |
+| 3. 3 micro-interactions, responsive, SVG | Fait | - | - |
 | 4. Commits réguliers et parlants | À moitié | Vérifier les commits sur GitHub | 14 |
 | 5. README et journal IA | À moitié | Compléter les écarts et le journal IA | 14 |
 
