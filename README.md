@@ -148,3 +148,18 @@ attribuer incorrectement les photographies
 aux tatoueurs fictifs.
 
 **Fichier concerné :** js/app.js
+
+
+## Sources des icônes
+
+Icônes issues de Lucide Icons.
+
+- Loupe : https://lucide.dev/icons/search
+- Liste : https://lucide.dev/icons/list
+- Résultats : https://lucide.dev/icons/list-filter
+- Favoris : https://lucide.dev/icons/heart
+- Encre Favicon : https://lucide.dev/icons/droplet
+
+Licences : ISC et MIT (icônes dérivées de Feather).
+
+https://lucide.dev/license

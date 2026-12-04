@@ -802,6 +802,25 @@ button:active {
 #erreurs:not(:empty) {
   animation: apparaitre 0.25s ease-out;
 }
+/* =========================
+  ICÔNES SVG
+   ========================= */
+
+.icone-recherche,
+.navigation-icone {
+  flex-shrink: 0;
+  object-fit: contain;
+  vertical-align: middle;
+}
+
+.navigation-lien {
+  min-height: 44px;
+  min-width: 44px;
+}
+
+.style-bouton {
+  min-height: 44px;
+}
 
 /* =========================
    ACCESSIBILITÉ - MOUVEMENT
