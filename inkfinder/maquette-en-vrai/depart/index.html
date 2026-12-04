@@ -103,7 +103,45 @@
 
       </section>
 
+      <!-- FORMULAIRE D'AJOUT -->
 
+      <section class="section-formulaire">
+
+        <h2>Proposer un tatoueur</h2>
+
+        <form id="formulaire-ajout" novalidate>
+
+          <div class="champ-groupe">
+
+            <label for="champ-nom">
+              Nom du tatoueur
+            </label>
+
+            <input type="text" id="champ-nom" name="nom" placeholder="Ex. Studio Noir">
+
+          </div>
+
+          <div class="champ-groupe">
+
+            <label for="champ-ville">
+              Ville
+            </label>
+
+            <input type="text" id="champ-ville" name="ville" placeholder="Ex. Lausanne">
+
+          </div>
+
+          <p id="erreurs" role="alert"></p>
+
+          <p id="confirmation" role="status"></p>
+
+          <button type="submit" class="btn-primaire">
+            Ajouter le tatoueur
+          </button>
+
+        </form>
+
+      </section>
       <!-- LISTE DES TATOUEURS -->
 
       <p id="etat" role="status">

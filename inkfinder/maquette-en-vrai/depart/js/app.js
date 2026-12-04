@@ -94,8 +94,7 @@ function afficherTatoueurs(liste) {
 
     image.src = tatoueur.image;
 
-    image.alt =
-      "Tatouage réalisé par " + tatoueur.nom;
+   image.alt = "Illustration de tatouage";
 
     image.className = "image-tatoueur";
 
@@ -337,3 +336,131 @@ for (const bouton of boutonsStyles) {
   });
 
 }
+// =========================
+// S12 - FORMULAIRE
+// =========================
+
+const formulaire = document.querySelector(
+  "#formulaire-ajout"
+);
+
+const zoneErreurs = document.querySelector(
+  "#erreurs"
+);
+
+const confirmation = document.querySelector(
+  "#confirmation"
+);
+
+
+formulaire.addEventListener("submit", function (event) {
+
+  event.preventDefault();
+
+  confirmation.textContent = "";
+
+  const donnees = new FormData(formulaire);
+
+  const nom = donnees.get("nom").trim();
+
+  const ville = donnees.get("ville").trim();
+
+  const erreurs = [];
+
+
+  // RÈGLE 1 : VÉRIFIER LE NOM
+
+  if (nom.length < 2) {
+
+    erreurs.push(
+      "Erreur : le nom doit contenir au moins 2 caractères."
+    );
+
+  }
+
+
+  // RÈGLE 2 : VÉRIFIER LA VILLE
+
+  if (ville.length < 2) {
+
+    erreurs.push(
+      "Erreur : la ville doit contenir au moins 2 caractères."
+    );
+
+  }
+
+
+  // AFFICHER LES ERREURS
+
+  if (erreurs.length > 0) {
+
+    zoneErreurs.textContent = erreurs.join("\n");
+
+    return;
+
+  }
+
+  if (!donneesChargees) {
+
+    zoneErreurs.textContent =
+      "Erreur : les données ne sont pas disponibles.";
+
+    return;
+
+  }
+
+  zoneErreurs.textContent = "";
+
+
+  // CRÉER LA NOUVELLE FICHE
+
+  const nouveauTatoueur = {
+
+    id: Date.now(),
+    nom: nom,
+    ville: ville,
+    style1: "Non renseigné",
+    style2: "Non renseigné",
+    note: 0,
+    avis: 0,
+    disponible: false,
+    image: "images/studio-noir.jpg"
+
+  };
+
+
+  // AJOUTER LE TATOUEUR AU DÉBUT DE LA LISTE
+
+  tousLesTatoueurs.unshift(nouveauTatoueur);
+
+
+  // RÉINITIALISER LA RECHERCHE
+
+  champRecherche.value = "";
+
+  styleActif = "Tous";
+
+  for (const bouton of boutonsStyles) {
+
+    const actif = bouton.dataset.style === "Tous";
+
+    bouton.classList.toggle("actif", actif);
+
+    bouton.setAttribute(
+      "aria-pressed",
+      String(actif)
+    );
+
+  }
+
+
+  // ACTUALISER LA LISTE
+
+  appliquerFiltres();
+
+  formulaire.reset();
+
+  confirmation.textContent =
+    "Le tatoueur a bien été ajouté à la liste.";
+
+});

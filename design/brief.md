@@ -26,6 +26,9 @@ Elle veut voir rapidement le style, la localisation et les informations principa
 - On y voit : le nom InkFinder, une barre de recherche des styles, les styles de tatouage disponibles et une liste de tatoueurs.
 - On peut y faire : parcourir les tatoueurs et choisir un style à filtrer.
 - Bouton principal : Filtrer par style.
+- Fonctionnalité complémentaire : proposer un tatoueur
+  en renseignant son nom et sa ville, sans création
+  de compte.
 
 ### Écran 2 — Résultats
 
