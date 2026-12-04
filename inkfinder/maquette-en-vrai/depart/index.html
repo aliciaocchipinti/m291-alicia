@@ -23,7 +23,7 @@
       <div class="recherche">
 
         <label for="recherche-tatoueur" class="visually-hidden">
-          Rechercher un tatoueur ou un style
+          Rechercher un tatoueur ou une ville
         </label>
 
         <div class="champ-recherche">
@@ -32,7 +32,7 @@
             🔍
           </span>
 
-          <input type="search" id="recherche-tatoueur" placeholder="Rechercher un tatoueur, un style...">
+          <input type="search" id="recherche-tatoueur" placeholder="Rechercher un tatoueur, une ville...">
 
         </div>
 
@@ -93,17 +93,17 @@
 
 
       <!-- LISTE DES TATOUEURS -->
-      
-      <p id="etat" role="status">
-  Chargement des tatoueurs...
-</p>
 
-<section
-  id="liste-cartes"
-  class="cartes-grille"
-  aria-label="Liste des tatoueurs"
->
-</section>
+      <p id="etat" role="status">
+        Chargement des tatoueurs...
+      </p>
+      <p id="aucun-resultat" role="status" hidden>
+        Aucun tatoueur ne correspond à votre recherche.
+      </p>
+      <section id="liste-cartes" class="cartes-grille" aria-label="Liste des tatoueurs">
+
+
+      </section>
 
     </main>
 
@@ -152,7 +152,7 @@
     </nav>
 
   </div>
-<script src="js/app.js"></script>
+  <script src="js/app.js"></script>
 </body>
 
 </html>

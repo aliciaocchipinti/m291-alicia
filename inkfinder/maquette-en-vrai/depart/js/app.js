@@ -1,8 +1,4 @@
-// s9 : laissez ce fichier presque vide.
-// s11 : vous collerez ici la recette fetch (e3-3).
-// Ne créez pas un deuxième fichier JS. Ne passez pas en type="module".
-//
-// function async + fetch : voir e3-3 / recettes.js
+
 
 // =========================
 // DONNÉES
@@ -44,7 +40,9 @@ fetch("data.json")
 
     tousLesTatoueurs = donnees;
 
-    afficherTatoueurs(tousLesTatoueurs);
+    donneesChargees = true;
+
+    appliquerFiltres();
 
   })
 
@@ -243,3 +241,65 @@ function afficherTatoueurs(liste) {
   }
 
 }
+// =========================
+// S12 - RECHERCHE ET FILTRES
+// =========================
+
+const champRecherche = document.querySelector(
+  "#recherche-tatoueur"
+);
+
+const aucunResultat = document.querySelector(
+  "#aucun-resultat"
+);
+
+let styleActif = "Tous";
+let donneesChargees = false;
+
+
+function appliquerFiltres() {
+
+  if (!donneesChargees) {
+    return;
+  }
+
+  const texte = champRecherche.value
+    .trim()
+    .toLowerCase();
+
+  const resultats = tousLesTatoueurs.filter(
+    function (tatoueur) {
+
+      const correspondRecherche =
+        tatoueur.nom.toLowerCase().includes(texte) ||
+        tatoueur.ville.toLowerCase().includes(texte);
+
+      const correspondStyle =
+        styleActif === "Tous" ||
+        tatoueur.style1 === styleActif ||
+        tatoueur.style2 === styleActif;
+
+      return correspondRecherche && correspondStyle;
+
+    }
+  );
+
+  afficherTatoueurs(resultats);
+
+  const rechercheSansResultat =
+    resultats.length === 0 &&
+    tousLesTatoueurs.length > 0;
+
+  aucunResultat.hidden = !rechercheSansResultat;
+
+  if (rechercheSansResultat) {
+    etat.textContent = "";
+  }
+
+}
+
+
+champRecherche.addEventListener(
+  "input",
+  appliquerFiltres
+);
