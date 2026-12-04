@@ -38,7 +38,41 @@ fetch("data.json")
     console.log(donnees);
     console.log("Nombre de tatoueurs :", donnees.length);
 
-    tousLesTatoueurs = donnees;
+    // RESTAURER LES TATOUEURS AJOUTÉS
+
+    const ajouts = JSON.parse(
+      sessionStorage.getItem("inkfinder-ajouts") || "[]"
+    );
+
+    tousLesTatoueurs = [...ajouts, ...donnees];
+
+
+    // RESTAURER LA RECHERCHE
+
+    champRecherche.value =
+      sessionStorage.getItem("inkfinder-recherche") || "";
+
+    styleActif =
+      sessionStorage.getItem("inkfinder-style") || "Tous";
+
+
+    // RESTAURER LE BOUTON DE STYLE ACTIF
+
+    for (const bouton of boutonsStyles) {
+
+      const actif = bouton.dataset.style === styleActif;
+
+      bouton.classList.toggle("actif", actif);
+
+      bouton.setAttribute(
+        "aria-pressed",
+        String(actif)
+      );
+
+    }
+
+
+    // AFFICHER LES RÉSULTATS
 
     donneesChargees = true;
 
@@ -94,7 +128,7 @@ function afficherTatoueurs(liste) {
 
     image.src = tatoueur.image;
 
-   image.alt = "Illustration de tatouage";
+    image.alt = "Illustration de tatouage";
 
     image.className = "image-tatoueur";
 
@@ -214,7 +248,7 @@ function afficherTatoueurs(liste) {
     // FLÈCHE PROFIL
     const profil = document.createElement("a");
 
-    profil.href = "#";
+    profil.href = "resultats.html?id=" + tatoueur.id;
 
     profil.className = "ouvrir-profil";
 
@@ -261,7 +295,17 @@ function appliquerFiltres() {
   if (!donneesChargees) {
     return;
   }
+  // MÉMORISER LA RECHERCHE
 
+  sessionStorage.setItem(
+    "inkfinder-recherche",
+    champRecherche.value
+  );
+
+  sessionStorage.setItem(
+    "inkfinder-style",
+    styleActif
+  );
   const texte = champRecherche.value
     .trim()
     .toLowerCase();
@@ -432,7 +476,18 @@ formulaire.addEventListener("submit", function (event) {
   // AJOUTER LE TATOUEUR AU DÉBUT DE LA LISTE
 
   tousLesTatoueurs.unshift(nouveauTatoueur);
+  // CONSERVER LES AJOUTS ENTRE LES PAGES
 
+  const ajouts = JSON.parse(
+    sessionStorage.getItem("inkfinder-ajouts") || "[]"
+  );
+
+  ajouts.unshift(nouveauTatoueur);
+
+  sessionStorage.setItem(
+    "inkfinder-ajouts",
+    JSON.stringify(ajouts)
+  );
 
   // RÉINITIALISER LA RECHERCHE
 

@@ -821,6 +821,145 @@ button:active {
 .style-bouton {
   min-height: 44px;
 }
+/* =========================
+   PAGES ET FICHE TATOUEUR
+   ========================= */
+
+[hidden] {
+  display: none !important;
+}
+
+
+/* TITRES DES PAGES */
+
+.titre-page {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.8rem;
+  margin-bottom: var(--space-3);
+}
+
+
+/* MESSAGES D'ÉTAT */
+
+#etat-fiche,
+#etat-favoris {
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-3);
+}
+
+
+/* LIEN RETOUR */
+
+.bouton-retour {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--color-primary);
+  text-decoration: none;
+  font-weight: 600;
+  margin-bottom: var(--space-3);
+}
+
+.bouton-retour:hover {
+  text-decoration: underline;
+}
+
+
+/* FICHE TATOUEUR */
+
+.fiche-tatoueur {
+  max-width: 700px;
+  margin: 0 auto;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-medium);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+  animation: apparaitre 0.25s ease-out;
+}
+
+
+/* IMAGE PRINCIPALE */
+
+.fiche-image {
+  display: block;
+  width: 100%;
+  height: 240px;
+  object-fit: cover;
+}
+
+
+/* INFORMATIONS */
+
+.fiche-infos {
+  padding: var(--space-4);
+  overflow-wrap: anywhere;
+}
+
+.fiche-infos h2 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 2rem;
+  margin-bottom: var(--space-2);
+}
+
+.fiche-infos .note {
+  margin-top: var(--space-2);
+}
+
+
+/* SECTIONS DE LA FICHE */
+
+.fiche-section {
+  margin-top: var(--space-4);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--color-border);
+}
+
+.fiche-section h3 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.3rem;
+  margin-bottom: var(--space-2);
+}
+
+
+/* ZONE TACTILE DE LA FLÈCHE */
+
+.ouvrir-profil {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin: 0;
+}
+
+.carte-tatoueur {
+  grid-template-columns: 105px minmax(0, 1fr) 44px;
+  gap: var(--space-2);
+}
+
+.infos-tatoueur {
+  overflow-wrap: anywhere;
+}
+
+
+/* RESPONSIVE */
+
+@media (min-width: 768px) {
+
+  .fiche-image {
+    height: 350px;
+  }
+
+  .fiche-infos {
+    padding: var(--space-5);
+  }
+
+  .carte-tatoueur {
+    grid-template-columns: 130px minmax(0, 1fr) 44px;
+  }
+
+}
 
 /* =========================
    ACCESSIBILITÉ - MOUVEMENT

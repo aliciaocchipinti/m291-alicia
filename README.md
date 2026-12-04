@@ -16,9 +16,12 @@ et à leur localisation.
 
 ## Formulaire
 
-Les fiches ajoutées par le formulaire restent affichées
-jusqu'au rechargement de la page : il n'y a pas de
-serveur pour les enregistrer.
+Les tatoueurs ajoutés sont conservés temporairement
+dans sessionStorage. Ils restent accessibles pendant
+la navigation et le rechargement des pages dans
+le même onglet.
+
+Le fichier data.json d'origine n'est pas modifié.
 ## Micro-interactions
 
 ### 1. Réaction des boutons
