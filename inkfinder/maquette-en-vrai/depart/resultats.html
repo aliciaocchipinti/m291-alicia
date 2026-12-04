@@ -8,8 +8,7 @@
 
   <title>Résultats — InkFinder</title>
 
-  <link rel="icon" type="image/svg+xml"
-        href="icones/encre.svg">
+  <link rel="icon" type="image/svg+xml" href="icones/encre.svg">
 
   <link rel="stylesheet" href="style.css">
 
@@ -43,13 +42,9 @@
 
       <!-- FICHE TATOUEUR -->
 
-      <article id="fiche-tatoueur"
-               class="fiche-tatoueur" hidden>
+      <article id="fiche-tatoueur" class="fiche-tatoueur" hidden>
 
-        <img id="fiche-image"
-             class="fiche-image"
-             src="images/studio-noir.jpg"
-             alt="Illustration de tatouage">
+        <img id="fiche-image" class="fiche-image" src="images/studio-noir.jpg" alt="Illustration de tatouage">
 
         <div class="fiche-infos">
 
@@ -91,7 +86,19 @@
             <p id="fiche-disponibilite"></p>
 
           </section>
+          <!-- BOUTON FAVORIS -->
 
+          <button id="bouton-favori" class="btn-primaire bouton-favori" type="button">
+
+            <img src="icones/coeur.svg" alt="" width="20" height="20">
+
+            <span id="texte-favori">
+              Ajouter aux favoris
+            </span>
+
+          </button>
+
+          <p id="confirmation-favori" role="status"></p>
         </div>
 
       </article>
@@ -101,26 +108,19 @@
 
     <!-- NAVIGATION PRINCIPALE -->
 
-    <nav class="navigation-principale"
-         aria-label="Navigation principale">
+    <nav class="navigation-principale" aria-label="Navigation principale">
 
       <a href="index.html" class="navigation-lien">
 
-        <img src="icones/liste.svg" alt=""
-             width="24" height="24"
-             class="navigation-icone">
+        <img src="icones/liste.svg" alt="" width="24" height="24" class="navigation-icone">
 
         <span>Liste</span>
 
       </a>
 
-      <a href="resultats.html"
-         class="navigation-lien actif"
-         aria-current="page">
+      <a href="resultats.html" class="navigation-lien actif" aria-current="page">
 
-        <img src="icones/resultats.svg" alt=""
-             width="24" height="24"
-             class="navigation-icone">
+        <img src="icones/resultats.svg" alt="" width="24" height="24" class="navigation-icone">
 
         <span>Résultats</span>
 
@@ -128,9 +128,7 @@
 
       <a href="favoris.html" class="navigation-lien">
 
-        <img src="icones/coeur.svg" alt=""
-             width="24" height="24"
-             class="navigation-icone">
+        <img src="icones/coeur.svg" alt="" width="24" height="24" class="navigation-icone">
 
         <span>Favoris</span>
 
@@ -140,6 +138,7 @@
 
   </div>
 
+  <script src="js/stockage-favoris.js"></script>
   <script src="js/resultats.js"></script>
 
 </body>

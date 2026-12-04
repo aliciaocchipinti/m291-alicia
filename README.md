@@ -167,3 +167,19 @@ Licences : ISC et MIT (icônes dérivées de Feather).
 Les textes officiels des licences sont disponibles
 dans le fichier LICENSE.txt du dossier icones.
 https://lucide.dev/license
+
+## Gestion des favoris
+
+L'utilisateur peut enregistrer ou retirer un tatoueur
+depuis sa fiche détaillée.
+
+Les favoris sont conservés dans localStorage afin de
+rester accessibles après le rechargement des pages
+et la fermeture du navigateur.
+
+La page Favoris affiche dynamiquement les tatoueurs
+enregistrés et permet de consulter leur fiche ou
+de les retirer de la liste.
+
+Les données sont enregistrées localement dans le
+navigateur, sans serveur ni compte utilisateur.

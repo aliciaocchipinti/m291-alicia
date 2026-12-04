@@ -50,7 +50,11 @@ if (id === null) {
         sessionStorage.getItem("inkfinder-ajouts") || "[]"
       );
 
-      const tousLesTatoueurs = [...ajouts, ...donnees];
+      const tousLesTatoueurs = [
+        ...ajouts,
+        ...donnees,
+        ...lireFavoris()
+      ];
 
 
       // TROUVER LE TATOUEUR CORRESPONDANT
@@ -180,8 +184,104 @@ function afficherFiche(tatoueur) {
 
   // AFFICHER LA FICHE
 
+  initialiserBoutonFavori(tatoueur);
+
   etat.textContent = "";
 
   fiche.hidden = false;
+
+}
+// =========================
+// BOUTON FAVORIS
+// =========================
+
+function initialiserBoutonFavori(tatoueur) {
+
+  const bouton = document.querySelector(
+    "#bouton-favori"
+  );
+
+  const texte = document.querySelector(
+    "#texte-favori"
+  );
+
+  const confirmation = document.querySelector(
+    "#confirmation-favori"
+  );
+
+
+  // ACTUALISER L'APPARENCE DU BOUTON
+
+  function actualiserBouton() {
+
+    const favori = estFavori(tatoueur.id);
+
+    if (favori) {
+
+      texte.textContent = "Retirer des favoris";
+
+      bouton.classList.add("enregistre");
+
+    } else {
+
+      texte.textContent = "Ajouter aux favoris";
+
+      bouton.classList.remove("enregistre");
+
+    }
+
+  }
+
+
+  // AFFICHER L'ÉTAT INITIAL
+
+  actualiserBouton();
+
+
+  // ACTION AU CLIC
+
+  bouton.addEventListener("click", function () {
+
+    try {
+
+      if (estFavori(tatoueur.id)) {
+
+        retirerFavori(tatoueur.id);
+
+        confirmation.textContent =
+          "Le tatoueur a été retiré de vos favoris.";
+
+      } else {
+
+        ajouterFavori(tatoueur);
+
+        confirmation.textContent =
+          "Le tatoueur a été ajouté à vos favoris.";
+
+      }
+
+      actualiserBouton();
+
+    } catch (erreur) {
+
+      console.error(erreur);
+
+      confirmation.textContent =
+        "Impossible de modifier vos favoris.";
+
+    }
+
+  });
+
+
+  // ACTUALISER AU RETOUR SUR LA PAGE
+
+  window.addEventListener("pageshow", function () {
+
+    actualiserBouton();
+
+    confirmation.textContent = "";
+
+  });
 
 }
