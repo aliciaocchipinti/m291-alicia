@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Favoris — InkFinder</title>
+
+  <link rel="icon" type="image/svg+xml"
+        href="icones/encre.svg">
+
+  <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+  <div class="app">
+
+    <!-- EN-TÊTE -->
+
+    <header class="header-site">
+
+      <h1 class="logo">InkFinder</h1>
+
+    </header>
+
+
+    <!-- CONTENU PRINCIPAL -->
+
+    <main class="contenu-principal">
+
+      <h2 class="titre-page">Mes favoris</h2>
+
+      <p id="etat-favoris" role="status">
+        Aucun tatoueur enregistré pour le moment.
+      </p>
+
+      <section id="liste-favoris"
+               class="cartes-grille"
+               aria-label="Tatoueurs favoris">
+
+      </section>
+
+    </main>
+
+
+    <!-- NAVIGATION PRINCIPALE -->
+
+    <nav class="navigation-principale"
+         aria-label="Navigation principale">
+
+      <a href="index.html" class="navigation-lien">
+
+        <img src="icones/liste.svg" alt=""
+             width="24" height="24"
+             class="navigation-icone">
+
+        <span>Liste</span>
+
+      </a>
+
+      <a href="resultats.html" class="navigation-lien">
+
+        <img src="icones/resultats.svg" alt=""
+             width="24" height="24"
+             class="navigation-icone">
+
+        <span>Résultats</span>
+
+      </a>
+
+      <a href="favoris.html"
+         class="navigation-lien actif"
+         aria-current="page">
+
+        <img src="icones/coeur.svg" alt=""
+             width="24" height="24"
+             class="navigation-icone">
+
+        <span>Favoris</span>
+
+      </a>
+
+    </nav>
+
+  </div>
+
+  <script src="js/favoris.js"></script>
+
+</body>
+
+</html>

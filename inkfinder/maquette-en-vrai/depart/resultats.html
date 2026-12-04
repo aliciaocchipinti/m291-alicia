@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Résultats — InkFinder</title>
+
+  <link rel="icon" type="image/svg+xml"
+        href="icones/encre.svg">
+
+  <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+  <div class="app">
+
+    <!-- EN-TÊTE -->
+
+    <header class="header-site">
+
+      <h1 class="logo">InkFinder</h1>
+
+    </header>
+
+
+    <!-- CONTENU PRINCIPAL -->
+
+    <main class="contenu-principal">
+
+      <a href="index.html" class="bouton-retour">
+        ← Retour à la recherche
+      </a>
+
+      <p id="etat-fiche" role="status">
+        Chargement du tatoueur...
+      </p>
+
+
+      <!-- FICHE TATOUEUR -->
+
+      <article id="fiche-tatoueur"
+               class="fiche-tatoueur" hidden>
+
+        <img id="fiche-image"
+             class="fiche-image"
+             src="images/studio-noir.jpg"
+             alt="Illustration de tatouage">
+
+        <div class="fiche-infos">
+
+          <h2 id="fiche-nom"></h2>
+
+          <p id="fiche-ville" class="localisation"></p>
+
+          <p id="fiche-note" class="note"></p>
+
+
+          <section class="fiche-section">
+
+            <h3>Spécialités</h3>
+
+            <div class="tags">
+
+              <span id="fiche-style1" class="tag"></span>
+
+              <span id="fiche-style2" class="tag"></span>
+
+            </div>
+
+          </section>
+
+
+          <section class="fiche-section">
+
+            <h3>À propos</h3>
+
+            <p id="fiche-description"></p>
+
+          </section>
+
+
+          <section class="fiche-section">
+
+            <h3>Disponibilité</h3>
+
+            <p id="fiche-disponibilite"></p>
+
+          </section>
+
+        </div>
+
+      </article>
+
+    </main>
+
+
+    <!-- NAVIGATION PRINCIPALE -->
+
+    <nav class="navigation-principale"
+         aria-label="Navigation principale">
+
+      <a href="index.html" class="navigation-lien">
+
+        <img src="icones/liste.svg" alt=""
+             width="24" height="24"
+             class="navigation-icone">
+
+        <span>Liste</span>
+
+      </a>
+
+      <a href="resultats.html"
+         class="navigation-lien actif"
+         aria-current="page">
+
+        <img src="icones/resultats.svg" alt=""
+             width="24" height="24"
+             class="navigation-icone">
+
+        <span>Résultats</span>
+
+      </a>
+
+      <a href="favoris.html" class="navigation-lien">
+
+        <img src="icones/coeur.svg" alt=""
+             width="24" height="24"
+             class="navigation-icone">
+
+        <span>Favoris</span>
+
+      </a>
+
+    </nav>
+
+  </div>
+
+  <script src="js/resultats.js"></script>
+
+</body>
+
+</html>
