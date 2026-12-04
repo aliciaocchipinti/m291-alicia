@@ -94,6 +94,7 @@ body {
   margin-bottom: var(--space-3);
   color: var(--color-text-muted);
 }
+
 /* =========================
    HEADER
    ========================= */
@@ -547,9 +548,7 @@ input:focus-visible {
   /* Header plus large */
   .header-site {
     padding:
-      var(--space-6)
-      var(--space-5)
-      var(--space-4);
+      var(--space-6) var(--space-5) var(--space-4);
   }
 
 
@@ -752,8 +751,60 @@ input:focus-visible {
   }
 
 }
+
 /* =========================
    RÉDUCTION DES ANIMATIONS
+   ========================= */
+/* =========================
+   MICRO-INTERACTIONS
+   ========================= */
+
+/* 1. Réaction des boutons */
+
+button {
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+button:hover {
+  box-shadow: 0 0 0 4px rgba(131, 14, 15, 0.12);
+}
+
+button:active {
+  box-shadow: 0 0 0 4px rgba(131, 14, 15, 0.22);
+}
+
+/* 2. Apparition des cartes */
+
+@keyframes apparaitre {
+
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+
+}
+
+.carte-tatoueur {
+  animation: apparaitre 0.25s ease-out;
+}
+
+/* 3. Apparition des erreurs */
+
+#erreurs:not(:empty) {
+  animation: apparaitre 0.25s ease-out;
+}
+
+/* =========================
+   ACCESSIBILITÉ - MOUVEMENT
    ========================= */
 
 @media (prefers-reduced-motion: reduce) {
@@ -763,6 +814,11 @@ input:focus-visible {
   *::after {
     scroll-behavior: auto !important;
     transition: none !important;
+    animation: none !important;
+  }
+
+  .ouvrir-profil:hover {
+    transform: none;
   }
 
 }
