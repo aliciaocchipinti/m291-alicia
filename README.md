@@ -161,5 +161,6 @@ Icônes issues de Lucide Icons.
 - Encre Favicon : https://lucide.dev/icons/droplet
 
 Licences : ISC et MIT (icônes dérivées de Feather).
-
+Les textes officiels des licences sont disponibles
+dans le fichier LICENSE.txt du dossier icones.
 https://lucide.dev/license
